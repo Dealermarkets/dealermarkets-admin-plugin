@@ -38,6 +38,7 @@ Run two passes, A and B, that each build a complete card from `OUT/clean/` alone
 
 - **With subagents** (Claude Code's Task tool, or your host's equivalent): give each pass its own subagent with the brief below. If you can choose models, use two different ones (for example Opus for A and Sonnet for B).
 - **Without subagents:** do pass A, save it, then do pass B from scratch without reading pass A's file or code.
+- **Headless runs** (`claude -p`, for example the one-time setup of many guides): the passes take 10–60 minutes, and headless Claude Code stops background subagents 10 minutes after the main agent goes quiet. Set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` before starting, or run the passes in the foreground.
 
 Brief for each pass (fill in the paths and the letter):
 
