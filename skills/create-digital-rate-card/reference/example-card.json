@@ -497,6 +497,14 @@
  ],
  "exclusions": [
   {
+   "text": "FERRARI",
+   "page": 2
+  },
+  {
+   "text": "LAMBORGHINI",
+   "page": 2
+  },
+  {
    "text": "Vehicles used for rideshare or delivery",
    "page": 2
   }
@@ -515,7 +523,7 @@
    "rates": 21,
    "class_rules": 10,
    "surcharges": 6,
-   "exclusions": 1
+   "exclusions": 3
   },
   "hidden": {
    "words": 6,

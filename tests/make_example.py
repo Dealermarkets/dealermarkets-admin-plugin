@@ -139,10 +139,10 @@ def build_card():
         "class_rules": rules,
         "class_notes": [{"text": "FORD: HYBRID MODELS +1 CLASS (printed under the Ford rows)", "page": 2}],
         "rates": rates, "surcharges": surcharges,
-        "exclusions": [{"text": "Vehicles used for rideshare or delivery", "page": 2}],
+        "exclusions": [{"text": t, "page": 2} for t in INELIGIBLE],
         "card": {"version": 1, "built": "2027-01-05", "pdf": "example-guide.pdf", "pages": 2,
                  "passes": ["pass-a.json", "pass-b.json"], "base": "a",
-                 "counts": {"rates": len(rates), "class_rules": len(rules), "surcharges": len(surcharges), "exclusions": 1},
+                 "counts": {"rates": len(rates), "class_rules": len(rules), "surcharges": len(surcharges), "exclusions": len(INELIGIBLE)},
                  "hidden": {"words": 6, "pages": [1]}, "schema_notes": []},
         "resolved": [
             {"item": "Coverage ids: pass A 'platinum'/'gold', pass B 'new_platinum'/'used_gold'", "page": 1,
