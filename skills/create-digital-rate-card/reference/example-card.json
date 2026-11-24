@@ -1,0 +1,576 @@
+{
+ "guide": "example_shield",
+ "provider": "Example Warranty Co.",
+ "product": "Example Shield VSC",
+ "effective_date": "01/01/2027",
+ "revision": null,
+ "flags": [],
+ "programs": [
+  {
+   "id": "new",
+   "label": "NEW",
+   "condition": "new",
+   "max_age": "current model year and 1 prior",
+   "max_odometer": 12000,
+   "page": 1
+  },
+  {
+   "id": "used",
+   "label": "USED",
+   "condition": "used",
+   "max_age": "up to 10 model years",
+   "max_odometer": 150000,
+   "page": 1
+  }
+ ],
+ "coverages": [
+  {
+   "id": "platinum",
+   "program": "new",
+   "label": "PLATINUM COVERAGE",
+   "page": 1
+  },
+  {
+   "id": "gold",
+   "program": "used",
+   "label": "GOLD COVERAGE",
+   "page": 1
+  }
+ ],
+ "class_rules": [
+  {
+   "make": "BMW",
+   "models": "ALL",
+   "condition": null,
+   "program": null,
+   "class": "3",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "FORD",
+   "models": "F150",
+   "condition": null,
+   "program": null,
+   "class": "2",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "FORD",
+   "models": "F150 RAPTOR",
+   "condition": null,
+   "program": null,
+   "class": "3",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "FORD",
+   "models": "ALL OTHERS",
+   "condition": null,
+   "program": null,
+   "class": "1",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "HONDA",
+   "models": "ALL",
+   "condition": null,
+   "program": null,
+   "class": "1",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "RAM",
+   "models": "1500",
+   "condition": null,
+   "program": null,
+   "class": "2",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "RAM",
+   "models": "1500",
+   "condition": "Diesel",
+   "program": null,
+   "class": "3",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "TOYOTA",
+   "models": "ALL",
+   "condition": null,
+   "program": null,
+   "class": "1",
+   "page": 2,
+   "note": null
+  },
+  {
+   "make": "FERRARI",
+   "models": "ALL",
+   "condition": null,
+   "program": null,
+   "class": "N/A",
+   "page": 2,
+   "note": "Ineligible"
+  },
+  {
+   "make": "LAMBORGHINI",
+   "models": "ALL",
+   "condition": null,
+   "program": null,
+   "class": "N/A",
+   "page": 2,
+   "note": "Ineligible"
+  }
+ ],
+ "class_notes": [
+  {
+   "text": "FORD: HYBRID MODELS +1 CLASS (printed under the Ford rows)",
+   "page": 2
+  }
+ ],
+ "rates": [
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 36,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 610,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 36,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 745,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 36,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 980,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 48,
+   "term_miles": 60000,
+   "deductible": 100,
+   "cost": 790,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 48,
+   "term_miles": 60000,
+   "deductible": 100,
+   "cost": 965,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 48,
+   "term_miles": 60000,
+   "deductible": 100,
+   "cost": 1270,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 60,
+   "term_miles": 100000,
+   "deductible": 100,
+   "cost": 1040,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 60,
+   "term_miles": 100000,
+   "deductible": 100,
+   "cost": 1275,
+   "page": 1
+  },
+  {
+   "program": "new",
+   "coverage": "platinum",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 0,
+   "odo_max": 12000,
+   "term_months": 60,
+   "term_miles": 100000,
+   "deductible": 100,
+   "cost": 1690,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 12001,
+   "odo_max": 60000,
+   "term_months": 24,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 720,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 12001,
+   "odo_max": 60000,
+   "term_months": 24,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 880,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 12001,
+   "odo_max": 60000,
+   "term_months": 24,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 1190,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 60001,
+   "odo_max": 100000,
+   "term_months": 24,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 905,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 60001,
+   "odo_max": 100000,
+   "term_months": 24,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 1110,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 60001,
+   "odo_max": 100000,
+   "term_months": 24,
+   "term_miles": 36000,
+   "deductible": 100,
+   "cost": 1495,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 12001,
+   "odo_max": 60000,
+   "term_months": 36,
+   "term_miles": 48000,
+   "deductible": 100,
+   "cost": 940,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 12001,
+   "odo_max": 60000,
+   "term_months": 36,
+   "term_miles": 48000,
+   "deductible": 100,
+   "cost": 1150,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 12001,
+   "odo_max": 60000,
+   "term_months": 36,
+   "term_miles": 48000,
+   "deductible": 100,
+   "cost": 1555,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "1",
+   "fuel": null,
+   "odo_min": 60001,
+   "odo_max": 100000,
+   "term_months": 36,
+   "term_miles": 48000,
+   "deductible": 100,
+   "cost": 1185,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "2",
+   "fuel": null,
+   "odo_min": 60001,
+   "odo_max": 100000,
+   "term_months": 36,
+   "term_miles": 48000,
+   "deductible": 100,
+   "cost": 1450,
+   "page": 1
+  },
+  {
+   "program": "used",
+   "coverage": "gold",
+   "class": "3",
+   "fuel": null,
+   "odo_min": 60001,
+   "odo_max": 100000,
+   "term_months": 36,
+   "term_miles": 48000,
+   "deductible": 100,
+   "cost": 1960,
+   "page": 1
+  }
+ ],
+ "surcharges": [
+  {
+   "code": "A",
+   "label": "4WD/AWD",
+   "amount": 100,
+   "kind": "mandatory",
+   "applies_to": "4WD/AWD",
+   "programs": null,
+   "coverages": null,
+   "classes": [
+    "1",
+    "2"
+   ],
+   "term_months": null,
+   "scope": "All programs, class 1-2",
+   "page": 1
+  },
+  {
+   "code": "A",
+   "label": "4WD/AWD",
+   "amount": 150,
+   "kind": "mandatory",
+   "applies_to": "4WD/AWD",
+   "programs": null,
+   "coverages": null,
+   "classes": [
+    "3"
+   ],
+   "term_months": null,
+   "scope": "All programs, class 3",
+   "page": 1
+  },
+  {
+   "code": "B",
+   "label": "Turbo / Supercharged",
+   "amount": 75,
+   "kind": "mandatory",
+   "applies_to": "Turbo / Supercharged",
+   "programs": null,
+   "coverages": null,
+   "classes": null,
+   "term_months": null,
+   "scope": "All programs",
+   "page": 1
+  },
+  {
+   "code": "C",
+   "label": "Commercial use",
+   "amount": 225,
+   "kind": "optional",
+   "applies_to": "Commercial use",
+   "programs": null,
+   "coverages": null,
+   "classes": null,
+   "term_months": null,
+   "scope": "All programs",
+   "page": 1
+  },
+  {
+   "code": "D",
+   "label": "$0 Deductible",
+   "amount": 120,
+   "kind": "optional",
+   "applies_to": "$0 Deductible",
+   "programs": null,
+   "coverages": null,
+   "classes": null,
+   "term_months": null,
+   "scope": "All programs",
+   "page": 1
+  },
+  {
+   "code": "E",
+   "label": "$250 Deductible",
+   "amount": -60,
+   "kind": "discount",
+   "applies_to": "$250 Deductible",
+   "programs": null,
+   "coverages": null,
+   "classes": null,
+   "term_months": null,
+   "scope": "All programs",
+   "page": 1
+  }
+ ],
+ "exclusions": [
+  {
+   "text": "Vehicles used for rideshare or delivery",
+   "page": 2
+  }
+ ],
+ "card": {
+  "version": 1,
+  "built": "2027-01-05",
+  "pdf": "example-guide.pdf",
+  "pages": 2,
+  "passes": [
+   "pass-a.json",
+   "pass-b.json"
+  ],
+  "base": "a",
+  "counts": {
+   "rates": 21,
+   "class_rules": 10,
+   "surcharges": 6,
+   "exclusions": 1
+  },
+  "hidden": {
+   "words": 6,
+   "pages": [
+    1
+   ]
+  },
+  "schema_notes": []
+ },
+ "resolved": [
+  {
+   "item": "Coverage ids: pass A 'platinum'/'gold', pass B 'new_platinum'/'used_gold'",
+   "page": 1,
+   "a": "platinum, gold",
+   "b": "new_platinum, used_gold",
+   "chosen": "platinum, gold",
+   "how": "naming only; kept the base's ids"
+  },
+  {
+   "item": "$250 deductible amount",
+   "page": 1,
+   "a": "-60 (discount)",
+   "b": "60 (mandatory)",
+   "chosen": "-60, discount",
+   "how": "page 1 prints SUBTRACT"
+  }
+ ],
+ "reading_differences": [],
+ "encoding_decisions": [
+  {
+   "item": "'FORD: HYBRID MODELS +1 CLASS' is printed under the Ford rows",
+   "page": 2,
+   "readings": [
+    "Ford hybrids only",
+    "every make's hybrids"
+   ],
+   "card_now": "a class note only; code applies it to Ford",
+   "affects": "every hybrid's class, so its price"
+  },
+  {
+   "item": "Turbo surcharge has no class limit printed",
+   "page": 1,
+   "readings": [
+    "every class",
+    "classes 1-2 only, like 4WD/AWD"
+   ],
+   "card_now": "every class",
+   "affects": "turbo vehicles in class 3"
+  }
+ ],
+ "heads_ups": [
+  {
+   "item": "Used Gold 100,001-150,000 rows are blacked out",
+   "page": 1,
+   "why": "The program rules say used vehicles up to 150,000 miles, but those rows have no visible prices. The card treats them as not offered; ask the provider to confirm."
+  }
+ ]
+}
