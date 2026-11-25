@@ -8,6 +8,8 @@ Errors (exit code 1):
   - a rate is missing a required field, or its cost isn't a whole number
   - a rate's cost isn't printed visibly on the page it cites (misread, invented, or taken from under a black box)
   - a surcharge amount isn't printed visibly on its page
+  - a surcharge's triggers are missing or not in the vocabulary (reference/schema.md), a "deductible" trigger
+    without the numeric `deductible` it switches to, or a "mileage" trigger without odo_min/odo_max
 Warnings:
   - a page has more rate cells with a value than visible prints of it (a cell entered twice?)
   - numbers of 100 or more printed on a rate page that no rate or surcharge uses (missed cells?)
@@ -22,6 +24,12 @@ import pymupdf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pdfvis  # noqa: E402
 
+# Surcharge trigger codes (reference/schema.md): what makes a surcharge apply. Keep in step with the pricer.
+TRIGGERS = {
+    "4wd", "turbo", "supercharger", "diesel", "hybrid", "1ton", "drw", "10cyl", "12cyl", "lifted",
+    "oversized_wheels", "commercial", "snowplow", "gray_market", "branded_title", "named_vehicle",
+    "mileage", "deductible", "option",
+}
 RATE_FIELDS = ["program", "coverage", "class", "odo_min", "odo_max", "term_months", "term_miles", "deductible", "cost", "page"]
 
 
@@ -63,6 +71,17 @@ def check(card, pdf):
     sur_used = collections.defaultdict(collections.Counter)
     for i, s in enumerate(card.get("surcharges", [])):
         p, amt = s.get("page"), s.get("amount")
+        tr = s.get("triggers")
+        if not isinstance(tr, list) or not tr:
+            errors.append(f"surcharge {i} ({s.get('label')}): no triggers")
+        else:
+            unknown = [t for t in tr if t not in TRIGGERS]
+            if unknown:
+                errors.append(f"surcharge {i} ({s.get('label')}): unknown triggers {unknown}")
+            if "deductible" in tr and not isinstance(s.get("deductible"), int):
+                errors.append(f"surcharge {i} ({s.get('label')}): deductible trigger without the deductible it switches to")
+            if "mileage" in tr and s.get("odo_min") is None and s.get("odo_max") is None:
+                errors.append(f"surcharge {i} ({s.get('label')}): mileage trigger without odo_min/odo_max")
         if s.get("available") is False and amt is None and p in visible:
             continue  # printed "N/A": not offered, no amount
         if p not in visible or not isinstance(amt, (int, float)):

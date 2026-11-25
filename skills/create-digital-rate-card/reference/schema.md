@@ -33,6 +33,7 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
   "surcharges": [{"code": "as printed or null", "label": "as printed", "amount": 150,
                   "kind": "mandatory|optional|discount",
                   "applies_to": "as printed (vehicle type, engine, drivetrain, use...)",
+                  "triggers": ["4wd"], "deductible": null,
                   "programs": ["new"], "coverages": null, "classes": ["1", "2"], "term_months": null,
                   "scope": "anything else about when it applies, as printed",
                   "page": 1}],
@@ -57,6 +58,12 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
 - **Odometer and term miles are whole miles.** Store the printed bounds: a band "12-40K" is `odo_min` 12000, `odo_max` 40000; "0-12K" is 0 and 12000. An open band ("150K+") has `odo_max` null.
 - **`deductible`:** the deductible the printed cell is for. When the page prints one deductible for the whole table ("$100 deductible"), use it on every row. When nothing says, null, and add an encoding decision.
 - **Surcharges and discounts:** store each printed amount once. A discount (printed SUBTRACT, CREDIT, LESS, in brackets or with a minus) has a **negative** `amount` and `kind: "discount"`. Use `programs`, `coverages`, `classes` and `term_months` (lists, or null for "all") for the scope the page prints; put the rest in `scope`. A surcharge printed "N/A" for some classes or terms: `amount` null and `"available": false` for that scope.
+- **Surcharge triggers:** every surcharge gets `triggers`, a list of codes saying what makes it apply; prices are computed from these, never from the label's wording. A surcharge applies when the vehicle or the dealer's choice has **any** of its codes, and is added once even if several match ("Turbo / Supercharged" is `["turbo", "supercharger"]`). Codes:
+  - Vehicle: `4wd` (4WD, AWD, 4x4), `turbo`, `supercharger`, `diesel`, `hybrid`, `1ton` (1 ton and over), `drw` (dual rear wheels), `10cyl`, `12cyl`, `lifted` (lifted or lowered), `oversized_wheels` (oversized rims or tires), `commercial` (commercial use), `snowplow`, `gray_market`, `branded_title` (salvage, rebuilt, branded title), `named_vehicle` (the label names particular makes, models or engines, e.g. "Cadillac Northstar"; applied when the vehicle is matched to that label).
+  - `mileage`: charged by the vehicle's odometer; set `odo_min`/`odo_max`.
+  - `deductible`: switches the contract from the table's deductible to another; set `deductible` to that amount (the "$0 DEDUCTIBLE" line is `"deductible": 0`).
+  - `option`: the dealer chooses it (optional coverages, disappearing or reducing deductibles, extra term miles).
+  - A line covering several things gets every code that applies ("Commercial, Snow Plows" is `["commercial", "snowplow"]`). A line that applies only when two things are both true ("1 Ton 4x4") gets the narrower code (`1ton`) and an encoding decision. If nothing fits, use the closest code and add an encoding decision; never leave `triggers` empty.
 - **Class chart rows:** one `class_rules` row per printed make/model row (keep the printed model text whole, don't split it into models). `program` is one program id, or null for every program: when a row applies to some programs and not others, write one row per program, with `class` "NE" for the programs a footnote or mark makes it ineligible for. A printed ineligible-vehicles list also gets one row per make (or make and model) with `class` "N/A".
 - **Exclusions:** one `exclusions` row per printed item (each numbered or bulleted line, each make in an excluded-makes list), not one row per list.
 - **Every row carries its page** (1-based page of the PDF).

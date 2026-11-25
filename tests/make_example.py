@@ -31,13 +31,13 @@ USED_GOLD = {
     (36, 48000): {(12001, 60000): [940, 1150, 1555], (60001, 100000): [1185, 1450, 1960]},
 }
 HIDDEN_ROW = {(24, 36000): [1240, 1525, 2050], (36, 48000): [1610, 1975, 2670]}  # 100,001-150K: blacked out
-SURCHARGES = [  # code, label, amount, kind, classes, page text
-    ("A", "4WD/AWD", 100, "mandatory", ["1", "2"], "4WD/AWD (Class 1-2)              ADD    $100"),
-    ("A", "4WD/AWD", 150, "mandatory", ["3"], "4WD/AWD (Class 3)                ADD    $150"),
-    ("B", "Turbo / Supercharged", 75, "mandatory", None, "Turbo / Supercharged             ADD     $75"),
-    ("C", "Commercial use", 225, "optional", None, "Commercial use (optional)        ADD    $225"),
-    ("D", "$0 Deductible", 120, "optional", None, "$0 DEDUCTIBLE                    ADD    $120"),
-    ("E", "$250 Deductible", -60, "discount", None, "$250 DEDUCTIBLE              SUBTRACT    $60"),
+SURCHARGES = [  # code, label, amount, kind, classes, page text, triggers, deductible
+    ("A", "4WD/AWD", 100, "mandatory", ["1", "2"], "4WD/AWD (Class 1-2)              ADD    $100", ["4wd"], None),
+    ("A", "4WD/AWD", 150, "mandatory", ["3"], "4WD/AWD (Class 3)                ADD    $150", ["4wd"], None),
+    ("B", "Turbo / Supercharged", 75, "mandatory", None, "Turbo / Supercharged             ADD     $75", ["turbo", "supercharger"], None),
+    ("C", "Commercial use", 225, "optional", None, "Commercial use (optional)        ADD    $225", ["commercial"], None),
+    ("D", "$0 Deductible", 120, "optional", None, "$0 DEDUCTIBLE                    ADD    $120", ["deductible"], 0),
+    ("E", "$250 Deductible", -60, "discount", None, "$250 DEDUCTIBLE              SUBTRACT    $60", ["deductible"], 250),
 ]
 CHART = [  # make, models, condition, class
     ("BMW", "ALL", None, "3"), ("FORD", "F150", None, "2"), ("FORD", "F150 RAPTOR", None, "3"),
@@ -119,9 +119,10 @@ def build_card():
                 rates.append({"program": "used", "coverage": "gold", "class": c, "fuel": None, "odo_min": lo,
                               "odo_max": hi, "term_months": m, "term_miles": mi, "deductible": 100, "cost": v, "page": 1})
     surcharges = [{"code": code, "label": label, "amount": amt, "kind": kind, "applies_to": label,
+                   "triggers": trig, **({"deductible": ded} if ded is not None else {}),
                    "programs": None, "coverages": None, "classes": cls, "term_months": None,
                    "scope": "All programs" + (f", class {'-'.join(cls)}" if cls else ""), "page": 1}
-                  for code, label, amt, kind, cls, _ in SURCHARGES]
+                  for code, label, amt, kind, cls, _, trig, ded in SURCHARGES]
     rules = [{"make": mk, "models": md, "condition": c, "program": None, "class": cl, "page": 2, "note": None}
              for mk, md, c, cl in CHART]
     rules += [{"make": t, "models": "ALL", "condition": None, "program": None, "class": "N/A", "page": 2, "note": "Ineligible"}
@@ -191,8 +192,14 @@ def main():
         json.dump(bad, open(os.path.join(tmp, "bad.json"), "w"))
         code, out = run(os.path.join(scripts, "check_card.py"), os.path.join(tmp, "bad.json"), pdf)
         assert code == 1 and "hidden" in out, out
+        bad = copy.deepcopy(card)  # surcharges without triggers, or with a code outside the vocabulary
+        del bad["surcharges"][0]["triggers"]
+        bad["surcharges"][1]["triggers"] = ["four_wheel_drive"]
+        json.dump(bad, open(os.path.join(tmp, "bad.json"), "w"))
+        code, out = run(os.path.join(scripts, "check_card.py"), os.path.join(tmp, "bad.json"), pdf)
+        assert code == 1 and "no triggers" in out and "unknown triggers" in out, out
     print(f"ok: wrote {os.path.relpath(pdf, ROOT)} and {os.path.relpath(card_path, ROOT)} "
-          f"({len(card['rates'])} rates); strip_hidden removed 6 hidden prices; check_card passes the card and fails a hidden cell")
+          f"({len(card['rates'])} rates); strip_hidden removed 6 hidden prices; check_card passes the card and fails a hidden cell and bad triggers")
 
 
 if __name__ == "__main__":

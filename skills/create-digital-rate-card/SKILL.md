@@ -46,6 +46,7 @@ Brief for each pass (fill in the paths and the letter):
 > - Write a Python parser; don't type numbers out yourself. Pass A: parse `guide-layout.txt`. Pass B: parse word positions from `guide.pdf` with PyMuPDF (`page.get_text("words")`), so the two passes don't share a method.
 > - One `rates` row per printed price cell. Never compute, infer or copy a price. Blank, shaded or "N/A" cells get no row.
 > - Discounts (SUBTRACT, CREDIT, LESS, brackets, minus) are negative amounts with `kind: "discount"`.
+> - Tag every surcharge with `triggers` from the schema's code list (deductible lines also get `deductible`, odometer lines `odo_min`/`odo_max`).
 > - Look at every rate page's image: count the cells in each table and compare with your rows; note shaded cells, footnotes, watermarks ("SAMPLE") and anything printed in a box next to a table.
 > - Run `python <skill>/scripts/check_card.py OUT/pass-X.json OUT/clean/guide.pdf` and fix every error. Read each warning about unused printed numbers: a missed cell, or a number that isn't a price.
 > - Put anything unclear in `questions`. Never guess.
@@ -67,7 +68,7 @@ Write `OUT/card.json`: the schema's fields plus `card`, `resolved` and the three
 
 1. **Pick a base pass** (the more complete, more consistently labelled one) and keep its ids and row splits. Bring in anything the other pass has that the base lacks, renamed to the base's ids, after checking it on the page.
 2. **Settle every difference against the page image**, not by majority: cells that differ, cells in one pass only, class chart rows that differ. Record each in `resolved` (group identical cases into one entry with a count).
-3. **Read the agreed parts too.** Both passes can make the same mistake: in testing, both read a "$200 DEDUCTIBLE SUBTRACT" as a charge. Check every surcharge's sign and scope, every class note, and the deductible on each table against the page.
+3. **Read the agreed parts too.** Both passes can make the same mistake: in testing, both read a "$200 DEDUCTIBLE SUBTRACT" as a charge. Check every surcharge's sign, scope and `triggers` (the codes that make it apply, `reference/schema.md`), every class note, and the deductible on each table against the page. A wrong or missing trigger means a surcharge is silently left off or wrongly added.
 4. **Count cells per table against the page grid.** In testing, a pass skipped hundreds of cells while reporting that its checks passed.
 5. **Sort everything still open into exactly one list** (definitions in `reference/schema.md`): `reading_differences` (the passes read the page differently and the image doesn't settle it), `encoding_decisions` (the page is clear but can be applied two ways; say what the card does today), `heads_ups` (needs a different or corrected guide, or the provider's confirmation; include every blacked-out area from `hidden.json`, with the table and rows it covers). Merge the passes' `questions` into these; drop anything that isn't a real issue.
 6. Don't decide anything that's really a question for the provider: list it.

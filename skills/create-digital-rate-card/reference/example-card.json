@@ -417,6 +417,9 @@
    "amount": 100,
    "kind": "mandatory",
    "applies_to": "4WD/AWD",
+   "triggers": [
+    "4wd"
+   ],
    "programs": null,
    "coverages": null,
    "classes": [
@@ -433,6 +436,9 @@
    "amount": 150,
    "kind": "mandatory",
    "applies_to": "4WD/AWD",
+   "triggers": [
+    "4wd"
+   ],
    "programs": null,
    "coverages": null,
    "classes": [
@@ -448,6 +454,10 @@
    "amount": 75,
    "kind": "mandatory",
    "applies_to": "Turbo / Supercharged",
+   "triggers": [
+    "turbo",
+    "supercharger"
+   ],
    "programs": null,
    "coverages": null,
    "classes": null,
@@ -461,6 +471,9 @@
    "amount": 225,
    "kind": "optional",
    "applies_to": "Commercial use",
+   "triggers": [
+    "commercial"
+   ],
    "programs": null,
    "coverages": null,
    "classes": null,
@@ -474,6 +487,10 @@
    "amount": 120,
    "kind": "optional",
    "applies_to": "$0 Deductible",
+   "triggers": [
+    "deductible"
+   ],
+   "deductible": 0,
    "programs": null,
    "coverages": null,
    "classes": null,
@@ -487,6 +504,10 @@
    "amount": -60,
    "kind": "discount",
    "applies_to": "$250 Deductible",
+   "triggers": [
+    "deductible"
+   ],
+   "deductible": 250,
    "programs": null,
    "coverages": null,
    "classes": null,
