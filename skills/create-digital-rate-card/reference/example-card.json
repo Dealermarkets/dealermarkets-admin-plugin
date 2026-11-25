@@ -12,7 +12,20 @@
    "condition": "new",
    "max_age": "current model year and 1 prior",
    "max_odometer": 12000,
-   "page": 1
+   "page": 1,
+   "eligibility": [
+    {
+     "coverages": null,
+     "fuel": null,
+     "makes": null,
+     "condition": null,
+     "max_age": 1,
+     "max_odometer": 12000,
+     "min_odometer": null,
+     "printed": "current model year and 1 prior; 12,000 miles",
+     "page": 1
+    }
+   ]
   },
   {
    "id": "used",
@@ -20,9 +33,27 @@
    "condition": "used",
    "max_age": "up to 10 model years",
    "max_odometer": 150000,
-   "page": 1
+   "page": 1,
+   "eligibility": [
+    {
+     "coverages": null,
+     "fuel": null,
+     "makes": null,
+     "condition": null,
+     "max_age": 10,
+     "max_odometer": 150000,
+     "min_odometer": null,
+     "printed": "up to 10 model years; 150,000 miles",
+     "page": 1
+    }
+   ]
   }
  ],
+ "model_year_rule": {
+  "calendar_year": false,
+  "printed": null,
+  "page": null
+ },
  "coverages": [
   {
    "id": "platinum",
