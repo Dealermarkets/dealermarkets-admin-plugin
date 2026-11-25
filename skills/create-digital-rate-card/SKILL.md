@@ -70,8 +70,9 @@ Write `OUT/card.json`: the schema's fields plus `card`, `resolved` and the three
 2. **Settle every difference against the page image**, not by majority: cells that differ, cells in one pass only, class chart rows that differ. Record each in `resolved` (group identical cases into one entry with a count).
 3. **Read the agreed parts too.** Both passes can make the same mistake: in testing, both read a "$200 DEDUCTIBLE SUBTRACT" as a charge. Check every surcharge's sign, scope and `triggers` (the codes that make it apply, `reference/schema.md`), every class note, and the deductible on each table against the page. A wrong or missing trigger means a surcharge is silently left off or wrongly added.
 4. **Count cells per table against the page grid.** In testing, a pass skipped hundreds of cells while reporting that its checks passed.
-5. **Sort everything still open into exactly one list** (definitions in `reference/schema.md`): `reading_differences` (the passes read the page differently and the image doesn't settle it), `encoding_decisions` (the page is clear but can be applied two ways; say what the card does today), `heads_ups` (needs a different or corrected guide, or the provider's confirmation; include every blacked-out area from `hidden.json`, with the table and rows it covers). Merge the passes' `questions` into these; drop anything that isn't a real issue.
-6. Don't decide anything that's really a question for the provider: list it.
+5. **Fill `eligibility` and `model_year_rule`** on every program from the printed age and mileage lines (reference/schema.md), and check them against the page.
+6. **Sort everything still open into exactly one list** (definitions in `reference/schema.md`): `reading_differences` (the passes read the page differently and the image doesn't settle it), `encoding_decisions` (the page is clear but can be applied two ways; say what the card does today), `heads_ups` (needs a different or corrected guide, or the provider's confirmation; include every blacked-out area from `hidden.json`, with the table and rows it covers). Merge the passes' `questions` into these; drop anything that isn't a real issue.
+7. Don't decide anything that's really a question for the provider: list it.
 
 ### 5. Check the card
 
@@ -91,4 +92,13 @@ Short, for the admin:
 - The three lists, one line each.
 - Status: **ready** (no reading differences, no encoding decision that blocks common prices, no heads-up that makes the prices untrustworthy), **needs decisions**, or **needs a new guide** (SAMPLE, effective date pending, wrong region, missing pages).
 
-Uploading the card to DealerMarkets comes later; for now the card stays in the output folder.
+### 7. Upload the card
+
+Only when the admin says to (a card that **needs a new guide** or has open decisions prices wrongly for dealers). The card is several MB, too big for a tool argument, so it goes through a one-time link:
+
+1. Find the product with `catalog_find_products`. If the guide is one plan's own pricing guide (`catalog_get_documents` shows it under a plan), note the plan id.
+2. Call `catalog_rate_card_upload_link` with `productId` (and `planId` for a plan's guide).
+3. Send the file: `curl -sS -X PUT --data-binary @OUT/card.json -H "Content-Type: application/json" "<link>"`.
+4. It answers with JSON. `ok: false` lists the problems (for example a program without `eligibility`): fix the card, run `check_card.py` again, and resend to the same link. `ok: true` says what was stored; a card with the same `guide` key replaces the product's earlier one.
+
+Dealers who can open the product's pricing guide on DealerMarkets can then price it in the chat. The card file stays in the output folder; never copy it anywhere else.

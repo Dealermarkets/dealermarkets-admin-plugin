@@ -16,7 +16,11 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
 
   "programs": [{"id": "new", "label": "as printed", "condition": "new|used|wrap|certified|other",
                 "max_age": "as printed, e.g. 'current model year + 4 back', or null",
-                "max_odometer": 12000, "page": 1}],
+                "max_odometer": 12000, "page": 1,
+                "eligibility": [{"coverages": null, "fuel": null, "makes": null, "condition": null,
+                                 "max_age": 4, "max_odometer": 12000, "min_odometer": null,
+                                 "printed": "as printed", "page": 1}]}],
+  "model_year_rule": {"calendar_year": false, "printed": "as printed, or null", "page": null},
   "coverages": [{"id": "platinum", "program": "new", "label": "as printed", "page": 3}],
 
   "class_rules": [{"make": "FORD", "models": "as printed: 'F150 RAPTOR', 'ALL OTHERS', 'ALL'",
@@ -64,6 +68,11 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
   - `deductible`: switches the contract from the table's deductible to another; set `deductible` to that amount (the "$0 DEDUCTIBLE" line is `"deductible": 0`).
   - `option`: the dealer chooses it (optional coverages, disappearing or reducing deductibles, extra term miles).
   - A line covering several things gets every code that applies ("Commercial, Snow Plows" is `["commercial", "snowplow"]`). A line that applies only when two things are both true ("1 Ton 4x4") gets the narrower code (`1ton`) and an encoding decision. If nothing fits, use the closest code and add an encoding decision; never leave `triggers` empty.
+- **Eligibility limits** (`programs[].eligibility`): the vehicle age and odometer limits as numbers, so code can check them. `max_age` and `max_odometer` stay on the program as printed text; `eligibility` turns them into numbers. One entry per distinct printed limit; `coverages` (coverage ids), `fuel` (`ICE|EV|Hybrid`), `makes` (make names only, as printed), `condition` (`new|used`) and `codes` (vehicle trigger codes, e.g. `["diesel"]` for "5 years old on Diesel Wrap") narrow it, null for all. A vehicle must meet every entry that applies to it. Write an entry even when nothing is printed (all limits null, `printed` "none printed").
+  - `max_age`: the oldest eligible vehicle, in model years back from the current model year. "Current Model Year and 4 Model Years Back", "up to 4 years old" and "Current +4MY" are all 4; "up to 1 year old" is 1; current model year only is 0. null when none is printed.
+  - `max_odometer` / `min_odometer`: whole miles at the time of sale ("12,000 miles or fewer" is `max_odometer` 12000). When a table's odometer bands start or stop short of these, the bands decide the price; the limits here are only what's printed as eligibility.
+  - A limit that depends on something the schema can't express (e.g. "varies by make" with no list): the closest entry plus an encoding decision.
+- **`model_year_rule`:** how the guide defines the current model year. `calendar_year: true` when it prints that the model year changes on January 1 ("MODEL YEAR CHANGE EFFECTIVE EACH JANUARY 1ST"): the current model year is the calendar year. Otherwise `false` and `printed` null: DealerMarkets then checks the age both ways (from the calendar year, and from the newest model year on sale) and shows both readings when they disagree.
 - **Class chart rows:** one `class_rules` row per printed make/model row (keep the printed model text whole, don't split it into models). `program` is one program id, or null for every program: when a row applies to some programs and not others, write one row per program, with `class` "NE" for the programs a footnote or mark makes it ineligible for. A printed ineligible-vehicles list also gets one row per make (or make and model) with `class` "N/A".
 - **Exclusions:** one `exclusions` row per printed item (each numbered or bulleted line, each make in an excluded-makes list), not one row per list.
 - **Every row carries its page** (1-based page of the PDF).
