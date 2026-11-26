@@ -2,7 +2,7 @@
 
 One JSON file per pricing guide version. Prices are computed from it in code, so it must hold every printed price cell exactly as printed, and every rule code needs to pick the right cell. `example-card.json` is a complete card for the made-up guide `example-guide.pdf`: read both before you start.
 
-Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odometer bands, terms in months and miles.
+Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odometer bands, terms in months and miles. Other products priced by vehicle class and term use the same shape: tire and wheel, road hazard bundles and limited warranties have been built with it (a coverage per printed plan or tier, no odometer bands, term miles null when none are printed).
 
 ## Fields
 
@@ -59,7 +59,7 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
 
 - **One `rates` row per printed price cell.** Never compute, infer or copy a price that isn't printed in that cell. A blank, shaded or "N/A" cell has no row.
 - **Costs are dealer cost in whole dollars as printed** (no `$`, no commas). A printed price with cents or a decimal is a heads-up, not a rounded number.
-- **Odometer and term miles are whole miles.** Store the printed bounds: a band "12-40K" is `odo_min` 12000, `odo_max` 40000; "0-12K" is 0 and 12000. An open band ("150K+") has `odo_max` null.
+- **Odometer and term miles are whole miles.** Store the printed bounds: a band "12-40K" is `odo_min` 12000, `odo_max` 40000; "0-12K" is 0 and 12000. An open band ("150K+") has `odo_max` null. No odometer bands printed: `odo_min` and `odo_max` null. No term miles printed, or unlimited ("UnLtd", "Unlimited Mileage"): `term_miles` null (keep `term_printed` when the page prints a term like "72 / UnLtd").
 - **`deductible`:** the deductible the printed cell is for. When the page prints one deductible for the whole table ("$100 deductible"), use it on every row. When nothing says, null, and add an encoding decision.
 - **Surcharges and discounts:** store each printed amount once. A discount (printed SUBTRACT, CREDIT, LESS, in brackets or with a minus) has a **negative** `amount` and `kind: "discount"`. Use `programs`, `coverages`, `classes` and `term_months` (lists, or null for "all") for the scope the page prints; put the rest in `scope`. A surcharge printed "N/A" for some classes or terms: `amount` null and `"available": false` for that scope.
 - **Surcharge triggers:** every surcharge gets `triggers`, a list of codes saying what makes it apply; prices are computed from these, never from the label's wording. A surcharge applies when the vehicle or the dealer's choice has **any** of its codes, and is added once even if several match ("Turbo / Supercharged" is `["turbo", "supercharger"]`). Codes:
@@ -78,7 +78,7 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
 - **Every row carries its page** (1-based page of the PDF).
 - **Hidden text never goes in.** Extract only from the copy `strip_hidden.py` made. A blacked-out area is a heads-up ("not offered here; confirm with the provider"), never cells.
 - **Extensions seen in real guides** (add them when a guide needs them, and list them in `card.schema_notes`):
-  - `rates.make_group`, `class_rules.make_group`: a table priced by make group as well as class (wrap programs).
+  - `rates.make_group`, `class_rules.make_group`: a table priced by make or make group as well as class (wrap programs, or a table with one row per make, each with its own term and limits). Every class chart row whose make has rates gets the `make_group` of that make's rate rows, exactly as the rates spell it, so the class chart lookup hands it to pricing. Never add a separate `rates.make`: pricing only reads `make_group`. Per-make age or mileage limits go in `programs[].eligibility` with `makes` (as the chart spells them).
   - `rates.gvwr_min`, `gvwr_max`: classes defined by weight rating (commercial guides).
   - `rates.rate_class`: a printed class like "A3" when `class` holds the chart class ("3").
   - `rates.deductibles_not_available`: deductibles a shaded cell says can't be sold with it.
