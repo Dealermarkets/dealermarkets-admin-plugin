@@ -14,9 +14,9 @@ For DealerMarkets App Admins only, not for dealers. It isn't listed in Claude's 
 
 ## Releasing a version
 
-Bump `version` in both `plugin.json` and `.claude-plugin/plugin.json` and push to `main`. ChatGPT picks it up when the app restarts.
+Bump `version` in both `plugin.json` and `.claude-plugin/plugin.json` and push to `main`. ChatGPT picks it up when the app restarts. To test against another Worker, change the URL in `.mcp.json` and `mcp.json` on a branch, never on `main`.
 
-Merge 0.3.0 (`extract-product-facts`) into `main` only once the connector's Phase 2 fact tools are deployed to production: `main` is what admins install, and the skill fails without those tools. To test against another Worker, change the URL in `.mcp.json` and `mcp.json` on a branch, never on `main`.
+Merge 0.3.0 (`extract-product-facts`) into `main` only once the connector's Phase 2 fact tools are deployed to production: `main` is what admins install, and the skill fails without those tools.
 
 ## Layout
 
