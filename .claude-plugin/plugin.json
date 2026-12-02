@@ -1,7 +1,7 @@
 {
   "name": "dealermarkets-admin",
   "displayName": "DealerMarkets Admin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "For DealerMarkets App Admins: create and update products on DealerMarkets with the admin connector. App Admin sign-in only.",
   "author": {
     "name": "DealerMarkets, LLC",
