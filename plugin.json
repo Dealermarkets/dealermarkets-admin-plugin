@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dealermarkets-admin",
-  "version": "0.3.0",
-  "description": "For DealerMarkets App Admins: create and update products on DealerMarkets with the admin connector, and extract their search facts. App Admin sign-in only.",
+  "version": "0.4.0",
+  "description": "For DealerMarkets App Admins: create and edit products on DealerMarkets, write their pages, extract their search facts and build their digital rate cards. App Admin sign-in only.",
   "author": {
     "name": "DealerMarkets, LLC",
     "url": "https://www.dealermarkets.com"
