@@ -9,7 +9,7 @@ Version 1 covers vehicle service contract (VSC) guides: vehicle classes, odomete
 ```jsonc
 {
   "guide": "short key, e.g. example_shield",
-  "provider": "as printed", "product": "as printed",
+  "provider": "as printed (reference only: dealers see the provider's name from DealerMarkets)", "product": "as printed",
   "effective_date": "as printed, or null",
   "revision": "form code or version footer when no date is printed, or null",
   "flags": ["anything saying this isn't a final dealer card: 'SAMPLE', 'Effective Date: Pending', 'WEST RATES'"],
